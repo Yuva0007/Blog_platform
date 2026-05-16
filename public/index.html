@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Platform</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Blog Platform</h1>
+        <p>Write posts, join discussions, and manage your own content.</p>
+      </div>
+      <div id="sessionPanel" class="session-panel"></div>
+    </header>
+
+    <main class="layout">
+      <section class="compose-panel">
+        <h2 id="postFormTitle">Create Post</h2>
+        <form id="postForm">
+          <input id="postId" type="hidden" />
+          <label>
+            Title
+            <input id="postTitle" type="text" maxlength="120" required />
+          </label>
+          <label>
+            Content
+            <textarea id="postContent" rows="8" required></textarea>
+          </label>
+          <div class="actions">
+            <button type="submit">Publish</button>
+            <button id="cancelEditBtn" type="button" class="secondary" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="feed-panel">
+        <div class="feed-heading">
+          <h2>Posts</h2>
+          <button id="refreshBtn" type="button" class="secondary">Refresh</button>
+        </div>
+        <div id="message" class="message" role="status"></div>
+        <div id="posts" class="posts"></div>
+      </section>
+    </main>
+
+    <dialog id="authDialog">
+      <form id="authForm" method="dialog" class="auth-form">
+        <h2 id="authTitle">Login</h2>
+        <label id="nameField">
+          Name
+          <input id="authName" type="text" autocomplete="name" />
+        </label>
+        <label>
+          Email
+          <input id="authEmail" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          Password
+          <input id="authPassword" type="password" autocomplete="current-password" required minlength="6" />
+        </label>
+        <div class="actions">
+          <button id="authSubmit" type="submit">Login</button>
+          <button id="switchAuthBtn" type="button" class="secondary">Create account</button>
+          <button type="button" class="ghost" onclick="authDialog.close()">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
